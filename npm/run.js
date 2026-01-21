@@ -514,19 +514,28 @@ async function downloadAndExtract(cacheDir) {
 }
 
 async function run() {
-  const cacheDir = getCacheDir();
-  const binaryName = getBinaryName();
-  const binaryPath = path.join(cacheDir, binaryName);
+  // Try to use local binary first (for development/testing)
+  const localBinaryPath = path.join(__dirname, "codex-mcp-rs");
+  let binaryPath;
 
-  // Check if binary exists in cache
-  if (!fs.existsSync(binaryPath)) {
-    await downloadAndExtract(cacheDir);
-  }
+  if (fs.existsSync(localBinaryPath)) {
+    binaryPath = localBinaryPath;
+  } else {
+    // Fall back to cache directory
+    const cacheDir = getCacheDir();
+    const binaryName = getBinaryName();
+    binaryPath = path.join(cacheDir, binaryName);
 
-  // Final check that binary exists
-  if (!fs.existsSync(binaryPath)) {
-    console.error(`Binary not found at ${binaryPath}`);
-    process.exit(1);
+    // Check if binary exists in cache
+    if (!fs.existsSync(binaryPath)) {
+      await downloadAndExtract(cacheDir);
+    }
+
+    // Final check that binary exists
+    if (!fs.existsSync(binaryPath)) {
+      console.error(`Binary not found at ${binaryPath}`);
+      process.exit(1);
+    }
   }
 
   // Run the binary with all arguments

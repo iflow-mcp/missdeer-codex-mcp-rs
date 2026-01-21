@@ -1,0 +1,5 @@
+[2026-01-21 00:00:00] [INFO] 开始分析项目
+[2026-01-21 00:00:01] [INFO] 项目分析完成: MCP服务端项目, 支持stdio协议, 语言类型: nodejs
+[2026-01-21 00:00:02] [INFO] 修改配置文件完成: package_name=@iflow-mcp/missdeer-codex-mcp-rs, bin=iflow-mcp-missdeer-codex-mcp-rs
+[2026-01-21 00:00:03] [INFO] Rust项目构建成功, 修改run.js支持本地二进制文件
+[2026-01-21 00:00:04] [INFO] 本地测试成功: 发现1个工具 - codex
